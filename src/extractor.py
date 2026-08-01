@@ -12,8 +12,9 @@ SUSPICIOUS_IMPORTS = {
 
 def calculate_entropy(data: bytes) -> float:
     """
-    Calculate Shannon Entropy for a byte sequence (0.0 to 8.0).
+    Calculate Shannon Entropy for a byte sequence (0.0 to 8.0). (3.5-5.0 plain text/code; 5.0-6.5 standard compiled binaries (machine code, strings resource blocks))
     High entropy (~7.0 - 8.0) suggests compressed, packed, or encrypted data. (AKA unpredictable, random, highly chaotic data)
+    Formula: H(X) = -sum_{i=1}^{n} P(x_i) log_2 P(x_i)
     """
     if not data:
         return 0.0
@@ -133,6 +134,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         target_path = sys.argv[1]
         extractor = PEFeatureExtractor(target_path)
+        print(extractor)
         extracted_data = extractor.extract()
         print(json.dumps(extracted_data, indent=2))
     else:
