@@ -82,7 +82,7 @@ async def scan_file(file: UploadFile = File(...)):
     # 2. Validation: Quick check on file size or extension (Optional safeguard)
     if not file.filename.lower().endswith((".exe", ".dll", ".sys", ".scr")):
         # Note: In real threat hunting, malware often ignores extension rules,
-        # but this serves as a good API sanity check.
+        # but this serves as a good API sanity check. Can add alternate logic to check Magic Number
         pass
 
     # 3. Write uploaded stream to a temporary file for safe parsing

@@ -114,8 +114,7 @@ def sanitize_filename(filename: str) -> str:
 
 # Quick verification
 if __name__ == "__main__":
-    import sys
-    import json
+    import json, sys 
 
     if len(sys.argv) > 1:
         target = sys.argv[1]
