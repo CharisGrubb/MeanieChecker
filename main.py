@@ -2,29 +2,27 @@
 
 ################################ CLI IMPLEMENTATION OPTION #######################
 
-
-import json
-import os
 from pathlib import Path
 from typing import Optional
 import pandas as pd
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
-import typer
+import json, typer
 
 # Clean imports from the src package
 from src import MalwareDetectorModel, PEFeatureExtractor, __version__
 
 # Initialize CLI app and rich console for terminal UI
 app = typer.Typer(
-    name="Malware Detector CLI",
-    help="⚡ ML-powered static malware analysis tool for Windows PE files.",
+    name="Meanie Checker👀 - Malware Detector CLI",
+    help="⚡ML-powered static malware analysis tool for Windows PE files.",
     add_completion=False,
 )
 console = Console()
 
-
+def main():
+    print("Hellow World!")
 def version_callback(value: bool):
     """Displays version info and exits."""
     if value:
