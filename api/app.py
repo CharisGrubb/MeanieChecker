@@ -111,6 +111,7 @@ async def scan_file(file: UploadFile = File(...)):
             features_summary={
                 "entropy_max": extracted_features.get("entropy_max", 0.0),
                 "entropy_mean": extracted_features.get("entropy_mean", 0.0),
+                "suspicious_dll_count": extracted_features.get("suspicious_dll_count", 0),
                 "suspicious_import_count": extracted_features.get("suspicious_import_count", 0),
                 "number_of_sections": extracted_features.get("number_of_sections", 0)
             }

@@ -86,6 +86,7 @@ def analyze_file(
             "features_summary": {
                 "entropy_max": features.get("entropy_max", 0.0),
                 "entropy_mean": features.get("entropy_mean", 0.0),
+                "suspicious_dll_count": features.get("suspicious_dll_count", 0),
                 "suspicious_import_count": features.get("suspicious_import_count", 0),
                 "number_of_sections": features.get("number_of_sections", 0),
             },
@@ -121,6 +122,11 @@ def analyze_file(
             "Suspicious API Imports",
             str(features.get("suspicious_import_count", "N/A")),
             "Calls to high-risk Win32 APIs"
+        )
+        table.add_row(
+            "Suspicious DLLs",
+            str(features.get("suspicious_dll_count", "N/A")),
+            "DLLs associated with malicious behavior"
         )
         table.add_row(
             "Section Count",

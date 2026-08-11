@@ -6,7 +6,12 @@ SUSPICIOUS_IMPORTS = {
     "VirtualAlloc", "VirtualAllocEx", "VirtualProtect", "WriteProcessMemory",
     "CreateRemoteThread", "OpenProcess", "GetProcAddress", "LoadLibraryA",
     "LoadLibraryW", "WinExec", "ShellExecuteA", "URLDownloadToFileA",
-    "SetWindowsHookExA", "RegSetValueExA", "IsDebuggerPresent"
+    "SetWindowsHookExA", "RegSetValueExA", "IsDebuggerPresent",
+    "InternetReadFile" #Imports associated with Banking Trojans targetting Internet Explorer
+}
+
+SUSPICIOUS_DLLS = {
+    "kernel32.dll", "user32.dll", "advapi32.dll", "ws2_32.dll", "wininet.dll"
 }
 
 
@@ -98,7 +103,7 @@ class PEFeatureExtractor:
             features["entropy_min"] = min(entropies) if entropies else 0.0
 
             # 5. Import Table & Suspicious API Count
-            features["suspicious_import_count"] = self._count_suspicious_imports()
+            features["suspicious_import_count"], features["suspicious_dll_count"] = self._count_suspicious_imports()
 
         except pefile.PEFormatError:
             # Malformed/corrupted file or non-PE executable
@@ -114,16 +119,22 @@ class PEFeatureExtractor:
     def _count_suspicious_imports(self) -> int:
         """Parses imported DLL functions and counts suspicious API calls."""
         count = 0
+        count_dll = 0 
         if not hasattr(self.pe, "DIRECTORY_ENTRY_IMPORT"):
             return count
 
         for entry in self.pe.DIRECTORY_ENTRY_IMPORT:
+            if entry.dll: #Check DLL Names 
+                dll_name = entry.dll.decode("utf-8", errors="ignore")
+                if dll_name in SUSPICIOUS_DLLS:
+                    count_dll += 1
+
             for imp in entry.imports:
                 if imp.name:
                     func_name = imp.name.decode("utf-8", errors="ignore")
                     if func_name in SUSPICIOUS_IMPORTS:
                         count += 1
-        return count
+        return count, count_dll
 
 
 # Quick usage example
