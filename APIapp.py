@@ -4,8 +4,10 @@ from typing import Dict, Any
 from fastapi import FastAPI, File, UploadFile, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+
 #Local Package, Malware Analysis
-from src import PEFeatureExtractor, MalwareDetectorModel, __version__
+from src import PEFeatureExtractor, MalwareDetectorModel, VirusTotal, __version__
+
 
 # Initialize FastAPI App
 app = FastAPI(
@@ -132,5 +134,9 @@ async def scan_file(file: UploadFile = File(...)):
 
 # Entry point for running server directly via python
 if __name__ == "__main__":
+    from dotenv import load_dotenv
     import uvicorn
-    uvicorn.run("api.app:app", host="0.0.0.0", port=8000, reload=True)
+    
+    #load .env file for environment variables
+    load_dotenv()
+    uvicorn.run("APIapp:app", host="0.0.0.0", port=8000, reload=True)

@@ -14,5 +14,6 @@ __all__ = [
     "PEFeatureExtractor",
     "MalwareDetectorModel",
     "calculate_entropy",
+    "VirusTotal",
     "__version__",
 ]
